@@ -29,6 +29,7 @@ The transport is already implemented in **SideKite**, an on-device iOS signing a
 
 - Xcode: open `poc/LDProbe.xcodeproj`, select your team and bundle ID, run on a device.
 - CLI: `SKIP_CODESIGN=1 ./poc/build.sh`, or pass `BUNDLE_ID`, `CODESIGN_IDENTITY`, and `PROVISIONING_PROFILE` to build a signed app.
+- xtool (Linux/Windows/macOS, no Xcode): `cd poc && xtool dev build -c release` builds an unsigned `poc/xtool/LDProbe.app`. To make an unsigned IPA, zip `LDProbe.app` inside a `Payload/` directory as `LDProbe.ipa`.
 - Output: shown on screen and written to `Documents/probe.txt`; look for `SUMMARY directReachable=...`.
 
 Implementation and diagnostic checks are in [`poc/LDProbe/ProbeApp.swift`](poc/LDProbe/ProbeApp.swift).
